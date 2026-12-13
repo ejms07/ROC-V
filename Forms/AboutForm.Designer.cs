@@ -27,6 +27,7 @@ namespace ROC.Forms
             txtTechnology = new System.Windows.Forms.TextBox();
             btnOK = new System.Windows.Forms.Button();
             btnHelp = new System.Windows.Forms.Button();
+            btnCheckUpdates = new System.Windows.Forms.Button();
             lblDescription = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)picIcon).BeginInit();
             SuspendLayout();
@@ -174,6 +175,17 @@ namespace ROC.Forms
             btnHelp.Text = "Help";
             btnHelp.UseVisualStyleBackColor = true;
             btnHelp.Click += btnHelp_Click;
+            //
+            // btnCheckUpdates
+            //
+            btnCheckUpdates.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
+            btnCheckUpdates.Location = new System.Drawing.Point(23, 459);
+            btnCheckUpdates.Name = "btnCheckUpdates";
+            btnCheckUpdates.Size = new System.Drawing.Size(180, 40);
+            btnCheckUpdates.TabIndex = 12;
+            btnCheckUpdates.Text = "Check for updates";
+            btnCheckUpdates.UseVisualStyleBackColor = true;
+            btnCheckUpdates.Click += btnCheckUpdates_Click;
             // 
             // lblDescription
             // 
@@ -195,6 +207,7 @@ namespace ROC.Forms
             Controls.Add(lblDescription);
             Controls.Add(btnOK);
             Controls.Add(btnHelp);
+            Controls.Add(btnCheckUpdates);
             Controls.Add(txtTechnology);
             Controls.Add(lblTechnology);
             Controls.Add(lblLicense);
@@ -230,6 +243,7 @@ namespace ROC.Forms
         private System.Windows.Forms.TextBox txtTechnology;
         private System.Windows.Forms.Button btnOK;
         private System.Windows.Forms.Button btnHelp;
+        private System.Windows.Forms.Button btnCheckUpdates;
         private System.Windows.Forms.Label lblDescription;
     }
 }

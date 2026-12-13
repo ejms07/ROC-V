@@ -127,11 +127,21 @@ A comprehensive vehicle identification training application for military personn
 
 ### General Features
 
-- **About Window**: Application info, GitHub link, donation support
+- **About Window**: Application info, GitHub link, donation support, and a manual **Check for updates** button
 - **Portable**: Copy folder to USB or network share
-- **Offline**: Runs completely offline (except PayPal donations)
+- **Offline**: Runs offline; checking for updates and opening online links require internet access
 - **Cross-Platform**: Works on Windows 10/11 (ARM64 and x64)
 - **Professional UI**: Clean, intuitive Windows Forms interface
+
+To check for updates, select **About** on the main menu, then **Check for updates**.
+The app compares its installed version with the latest published, non-prerelease
+GitHub release. If a newer release is available, you can open its release page
+and download the appropriate installer manually; no update is installed automatically.
+An internet connection is required. Older installers built before release-tag
+versioning was added may report the version embedded when they were built rather
+than their installer version.
+Release tags must use `v` followed by a semantic version (for example `v2.1.0`);
+the release workflow embeds that version in the application and installer.
 
 ---
 

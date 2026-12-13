@@ -23,6 +23,7 @@
     <StartupObject>ROC.Program</StartupObject>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Remove="Tests\**\*.cs" />
     <!-- Include icon -->
     <Content Include="ROC-V.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
