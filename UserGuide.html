@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROC-V Trainer - User Guide</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: white; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; }
+        h1 { font-size: 2em; margin-bottom: 10px; }
+        h2 { color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px; margin-top: 30px; margin-bottom: 20px; }
+        h3 { color: #764ba2; margin-top: 20px; margin-bottom: 10px; }
+        nav { background: #f8f9fa; padding: 15px 30px; border-bottom: 2px solid #e9ecef; display: flex; flex-wrap: wrap; gap: 20px; }
+        nav a { color: #667eea; text-decoration: none; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #764ba2; }
+        .content { padding: 30px; }
+        section { margin-bottom: 40px; scroll-margin-top: 100px; }
+        p { margin-bottom: 15px; }
+        ul, ol { margin-left: 30px; margin-bottom: 15px; }
+        li { margin-bottom: 10px; }
+        .info-box { background: #e7f3ff; border-left: 4px solid #2196F3; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .warning-box { background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        .success-box { background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 15px 0; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+        table thead { background: #667eea; color: white; }
+        table th { padding: 12px; text-align: left; font-weight: 600; }
+        table td { padding: 12px; border-bottom: 1px solid #ddd; }
+        table tbody tr:hover { background: #f5f5f5; }
+        code { background: #f4f4f4; padding: 2px 6px; border-radius: 3px; font-family: monospace; color: #d63384; }
+        pre { background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 4px; overflow-x: auto; margin: 15px 0; }
+        pre code { color: inherit; background: none; padding: 0; }
+        footer { background: #f8f9fa; padding: 20px; text-align: center; color: #666; border-top: 2px solid #e9ecef; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 ROC-V Trainer User Guide</h1>
+            <p>Recognition of Combatants - Vehicles Training System v2.0</p>
+        </header>
+
+        <nav>
+            <a href="#intro">Introduction</a>
+            <a href="#started">Getting Started</a>
+            <a href="#students">For Students</a>
+            <a href="#admins">For Admins</a>
+            <a href="#features">Features</a>
+            <a href="#faq">FAQ</a>
+            <a href="#support">Support</a>
+        </nav>
+
+        <div class="content">
+            <section id="intro">
+                <h2>📖 Introduction</h2>
+                <p>ROC-V Trainer is a professional military training application for identifying vehicles through multiple sight types (Daylight, Thermal, Night Vision). Version 2.0 features SQLite database storage, full portability, and comprehensive student progress tracking.</p>
+
+                <h3>Key Features</h3>
+                <ul>
+                    <li>Structured test flow: Pre-Test → Training → Post-Test</li>
+                    <li>SQLite database (portable, no installation required)</li>
+                    <li>Support for multiple sight types</li>
+                    <li>Comprehensive student progress reports</li>
+                    <li>Runs entirely offline</li>
+                    <li>PayPal donation support</li>
+                </ul>
+            </section>
+
+            <section id="started">
+                <h2>🚀 Getting Started</h2>
+
+                <h3>System Requirements</h3>
+                <table>
+                    <thead>
+                        <tr><th>Item</th><th>Requirement</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Operating System</td><td>Windows 10/11 (64-bit)</td></tr>
+                        <tr><td>RAM</td><td>2 GB minimum, 4 GB recommended</td></tr>
+                        <tr><td>Disk Space</td><td>500 MB - 2 GB (with images)</td></tr>
+                        <tr><td>.NET Runtime</td><td>.NET 8</td></tr>
+                    </tbody>
+                </table>
+
+                <h3>First Launch</h3>
+                <ol>
+                    <li>Run <code>ROC-V.exe</code></li>
+                    <li>Application automatically creates required folders</li>
+                    <li>Default admin account: <code>admin</code> / <code>admin123</code></li>
+                </ol>
+
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL:</strong> Change the default admin password immediately after first login!
+                </div>
+            </section>
+
+            <section id="students">
+                <h2>🎓 For Students</h2>
+
+                <h3>Test Flow Overview</h3>
+                <p>ROC-V follows a structured progression to ensure effective learning:</p>
+                <pre>PRE-TEST (20 Q)
+    ↓
+TRAINING (repeatable)
+    ↓
+POST-TEST (20 Q)</pre>
+
+                <h3>Understanding Each Test</h3>
+                <p><strong>Pre-Test:</strong> Assess your baseline knowledge before training. Can be retaken to improve your score.</p>
+                <p><strong>Training:</strong> Learn vehicle identification with answers shown. Can repeat unlimited times to improve mastery.</p>
+                <p><strong>Post-Test:</strong> Measure improvement after training. Only available after completing Pre-Test and at least one Training session.</p>
+
+                <h3>Taking a Test</h3>
+                <ol>
+                    <li>From Main Menu, click "Student Section"</li>
+                    <li>Select your name and click "Login"</li>
+                    <li>Click the desired test button (unlocked based on your progression)</li>
+                    <li>For each question:
+                        <ul>
+                            <li>View the vehicle image</li>
+                            <li>Select the sight type if applicable (Daylight, Thermal, Night Vision)</li>
+                            <li>Choose your answer from the dropdown</li>
+                        </ul>
+                    </li>
+                    <li>Click "Next" to proceed or "Submit" to finish</li>
+                </ol>
+
+                <div class="success-box">
+                    <strong>💡 Tip:</strong> Take multiple Training sessions (typically 3-5) to improve your score before taking the Post-Test. This improves your learning and final assessment score.
+                </div>
+
+                <h3>Viewing Your Progress</h3>
+                <ol>
+                    <li>From Student Menu, click "View Progress"</li>
+                    <li>Review all your test results</li>
+                    <li>Compare Pre-Test to Post-Test scores to see improvement</li>
+                    <li>Export results if needed</li>
+                </ol>
+            </section>
+
+            <section id="admins">
+                <h2>⚙️ For Administrators</h2>
+
+                <h3>Admin Login</h3>
+                <p>From Main Menu, click "Admin Section"</p>
+                <p>Default credentials:</p>
+                <ul>
+                    <li>Username: <code>admin</code></li>
+                    <li>Password: <code>admin123</code></li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>⚠️ CRITICAL:</strong> Change the default password immediately after first login!
+                </div>
+
+                <h3>Initial Setup Checklist</h3>
+                <ol>
+                    <li>✅ Change admin password</li>
+                    <li>✅ Upload at least 20 vehicle images (required for tests)</li>
+                    <li>✅ Create units (optional but recommended)</li>
+                    <li>✅ Assign vehicles to units</li>
+                    <li>✅ Add students</li>
+                    <li>✅ Assign students to units</li>
+                    <li>✅ Test with a sample student account</li>
+                </ol>
+
+                <h3>Managing Students</h3>
+                <ul>
+                    <li><strong>Add Student:</strong> Enter name, rank, and unit assignment</li>
+                    <li><strong>Edit Student:</strong> Change student information</li>
+                    <li><strong>Delete Student:</strong> Remove student (also removes all their test results)</li>
+                </ul>
+
+                <h3>Managing Vehicles & Images</h3>
+                <p><strong>⚠️ CRITICAL:</strong> You need <strong>minimum 20 vehicle images</strong> before students can take tests!</p>
+
+                <h4>Image Requirements</h4>
+                <table>
+                    <thead>
+                        <tr><th>Property</th><th>Specification</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Format</td><td>JPG, PNG, BMP, GIF</td></tr>
+                        <tr><td>File Size</td><td>Under 2 MB recommended</td></tr>
+                        <tr><td>Resolution</td><td>800x600 or higher</td></tr>
+                        <tr><td>Minimum Total Images</td><td>20 images required</td></tr>
+                    </tbody>
+                </table>
+
+                <h4>Uploading Images</h4>
+                <ol>
+                    <li>Click "Manage Vehicles & Images"</li>
+                    <li>Select a vehicle</li>
+                    <li>Upload image for each sight type:
+                        <ul>
+                            <li>Daylight - Normal daylight view</li>
+                            <li>Thermal - Thermal imaging</li>
+                            <li>Night Vision - Night vision imaging</li>
+                        </ul>
+                    </li>
+                    <li>Repeat for all vehicles</li>
+                </ol>
+
+                <h3>Managing Units</h3>
+                <ul>
+                    <li><strong>Create Unit:</strong> Add new unit with name and description</li>
+                    <li><strong>Assign Vehicles:</strong> Select which vehicles belong to unit</li>
+                    <li><strong>Assign Students:</strong> Students see only vehicles in their unit</li>
+                </ul>
+
+                <h3>Viewing Reports</h3>
+                <ul>
+                    <li><strong>All Students Report:</strong> Overview of all students and scores</li>
+                    <li><strong>Individual Student Report:</strong> Detailed progress tracking per student</li>
+                    <li><strong>Export Reports:</strong> Save to CSV or TXT format for external analysis</li>
+                </ul>
+            </section>
+
+            <section id="features">
+                <h2>✨ Features</h2>
+
+                <h3>Version 2.0 Updates</h3>
+                <ul>
+                    <li><strong>SQLite Database:</strong> Replaced text files with robust SQLite database for better performance and reliability</li>
+                    <li><strong>PayPal Donations:</strong> Integrated PayPal QR code donation system to support project development</li>
+                    <li><strong>HTML User Guide:</strong> Professional HTML-based user guide accessible from all windows via Help button</li>
+                    <li><strong>Fully Portable:</strong> Database, images, and all dependencies included - copy folder anywhere</li>
+                    <li><strong>Enhanced Security:</strong> SHA-256 password hashing and SQL injection prevention</li>
+                    <li><strong>Advanced Reporting:</strong> Detailed test results, progress tracking, and export capabilities</li>
+                </ul>
+
+                <h3>Technology Stack</h3>
+                <ul>
+                    <li>.NET 8.0 Windows Framework</li>
+                    <li>Windows Forms User Interface</li>
+                    <li>SQLite Database (portable, single file)</li>
+                    <li>SHA-256 Password Encryption</li>
+                    <li>Multi-Sight Image Display System</li>
+                    <li>Real-time Score Tracking</li>
+                    <li>Portable Deployment Architecture</li>
+                </ul>
+            </section>
+
+            <section id="faq">
+                <h2>❓ Frequently Asked Questions</h2>
+
+                <h3>General Questions</h3>
+
+                <p><strong>Q: Do I need internet access?</strong><br>
+                A: No, ROC-V Trainer runs entirely offline except for PayPal donations.</p>
+
+                <p><strong>Q: Can I run it from a USB drive?</strong><br>
+                A: Yes! The entire application is fully portable and can run from USB, network, or local installation.</p>
+
+                <p><strong>Q: Are tests timed?</strong><br>
+                A: No, tests have no time limit, but time taken is tracked for records.</p>
+
+                <p><strong>Q: Can multiple students use the same computer?</strong><br>
+                A: Yes, each student logs in with their own account.</p>
+
+                <h3>Student Questions</h3>
+
+                <p><strong>Q: Why can't I access the Post-Test?</strong><br>
+                A: You must complete both Pre-Test and Training first. This ensures you've learned the material before final assessment.</p>
+
+                <p><strong>Q: Can I retake tests?</strong><br>
+                A: Yes! You can retake Pre-Test and Post-Test multiple times. You can also repeat Training exercises unlimited times.</p>
+
+                <p><strong>Q: How many training sessions should I take?</strong><br>
+                A: As many as needed until you feel confident. Most students take 3-5 sessions before taking the Post-Test. Check with your administrator for target scores.</p>
+
+                <h3>Administrator Questions</h3>
+
+                <p><strong>Q: What if I forget the admin password?</strong><br>
+                A: Contact your system administrator or database administrator to reset the password.</p>
+
+                <p><strong>Q: How many images do I need minimum?</strong><br>
+                A: 20 images minimum for Pre/Post tests, 40 for Training exercises.</p>
+
+                <p><strong>Q: How do I backup student data?</strong><br>
+                A: Copy the entire application folder to a backup location. This includes the SQLite database and images.</p>
+
+                <p><strong>Q: Is the database encrypted?</strong><br>
+                A: Passwords are encrypted using SHA-256. The database itself is portable SQLite.</p>
+            </section>
+
+            <section id="support">
+                <h2>📞 Support & Resources</h2>
+
+                <h3>Documentation Files</h3>
+                <ul>
+                    <li><strong>README.md:</strong> General project information</li>
+                    <li><strong>QUICK_START.md:</strong> Quick setup guide</li>
+                    <li><strong>PORTABLE_DEPLOYMENT_GUIDE.md:</strong> Deployment and portability details</li>
+                    <li><strong>PAYPAL_DONATION_FEATURE.md:</strong> Donation system documentation</li>
+                </ul>
+
+                <h3>In-Application Help</h3>
+                <ul>
+                    <li><strong>Help Button:</strong> Available in all windows - click to view this guide</li>
+                    <li><strong>About Window:</strong> Application information and donation link</li>
+                    <li><strong>Tooltips:</strong> Hover over buttons for context help</li>
+                </ul>
+
+                <h3>Online Resources</h3>
+                <ul>
+                    <li><strong>GitHub Profile:</strong> <a href="https://github.com/ejms07" target="_blank">github.com/ejms07</a></li>
+                    <li><strong>Support Project:</strong> Use PayPal donation link in About window</li>
+                </ul>
+
+                <h3>License</h3>
+                <p>ROC-V Trainer is licensed under the MIT License. See LICENSE.txt for full details.</p>
+            </section>
+        </div>
+
+        <footer>
+            <p><strong>ROC-V Trainer v2.0</strong> - Recognition of Combatants - Vehicles Training System</p>
+            <p>Copyright © 2025 Ernesto J. Martinez-Santiago</p>
+            <p>Last Updated: December 2025 | Built with .NET 8 | SQLite | Windows Forms</p>
+        </footer>
+    </div>
+</body>
+</html>

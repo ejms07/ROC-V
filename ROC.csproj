@@ -1,0 +1,67 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationIcon>ROC-V.ico</ApplicationIcon>
+    <AssemblyName>ROC-V</AssemblyName>
+    <RootNamespace>ROC-V</RootNamespace>
+    <Version>2.0.0</Version>
+    <Authors>Ernesto J. Martinez-Santiago</Authors>
+    <Company>Ernesto J. Martinez-Santiago</Company>
+    <Product>ROC-V Trainer</Product>
+    <Description>Recognition of Combatants - Vehicles Training System</Description>
+    <Copyright>Copyright © 2025 Ernesto J. Martinez-Santiago</Copyright>
+    <!-- Portable deployment options -->
+    <SelfContained>false</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <UseWPF>True</UseWPF>
+    <StartupObject>ROC.Program</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Include icon -->
+    <Content Include="ROC-V.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Include PayPal QR Code -->
+    <Content Include="Resources\paypal-qr.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <!-- Include documentation files -->
+    <None Include="README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="USER_GUIDE.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="QUICK_START.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="PORTABLE_DEPLOYMENT_GUIDE.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="UserGuide.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="Images\README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
+  </ItemGroup>
+  <!-- Create folder structure on build -->
+  <Target Name="CreateFolderStructure" AfterTargets="Build">
+    <MakeDir Directories="$(OutputPath)Data" Condition="!Exists('$(OutputPath)Data')" />
+    <MakeDir Directories="$(OutputPath)Images" Condition="!Exists('$(OutputPath)Images')" />
+    <MakeDir Directories="$(OutputPath)Images\Vehicles" Condition="!Exists('$(OutputPath)Images\Vehicles')" />
+    <MakeDir Directories="$(OutputPath)Resources" Condition="!Exists('$(OutputPath)Resources')" />
+  </Target>
+</Project>
