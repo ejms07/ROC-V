@@ -15,6 +15,9 @@ namespace ROC.Forms
 
         private void AboutForm_Load(object sender, EventArgs e)
         {
+            var assemblyVersion = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version;
+            lblVersion.Text = $"Version {assemblyVersion?.ToString(3)}";
+
             try
             {
                 IconHelper.SetFormIcon(this);

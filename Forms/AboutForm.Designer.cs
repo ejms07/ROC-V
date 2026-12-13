@@ -62,7 +62,7 @@ namespace ROC.Forms
             lblVersion.Name = "lblVersion";
             lblVersion.Size = new System.Drawing.Size(80, 17);
             lblVersion.TabIndex = 2;
-            lblVersion.Text = "Version 2.0";
+            lblVersion.Text = "Version";
             // 
             // lblAuthor
             // 

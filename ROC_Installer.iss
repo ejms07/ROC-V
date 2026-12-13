@@ -1,12 +1,12 @@
 ; ROC-V Trainer - Inno Setup Script
-; Version: 2.0
+; Version: 2.0.0
 ; Author: Ernesto J. Martinez-Santiago
 ; 
 ; This script creates a professional installer for ROC-V Trainer
 ; Download Inno Setup from: https://jrsoftware.org/isinfo.php
 
 #define MyAppName "ROC-V Trainer"
-#define MyAppVersion "2.0"
+#define MyAppVersion "2.0.0"
 #define MyAppPublisher "Ernesto J. Martinez-Santiago"
 #define MyAppURL "https://github.com/yourusername/roc-v-trainer"
 #define MyAppExeName "ROC.exe"
