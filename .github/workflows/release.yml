@@ -1,17 +1,21 @@
-name: Build and release
+name: Build portable Windows binaries
 
 on:
   push:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   build:
+    name: win-${{ matrix.arch }}
     runs-on: windows-latest
     strategy:
+      fail-fast: false
       matrix:
         arch: [x64, arm64]
+
     steps:
       - uses: actions/checkout@v4
 
@@ -19,7 +23,7 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Publish
+      - name: Publish portable single-file application
         shell: pwsh
         env:
           REF_TYPE: ${{ github.ref_type }}
@@ -33,31 +37,90 @@ jobs:
             $version = $env:REF_NAME.Substring(1)
             $versionArgs = @("-p:Version=$version", "-p:IncludeSourceRevisionInInformationalVersion=false")
           }
-          dotnet publish ROC.csproj -c Release -r win-${{ matrix.arch }} --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=false -p:DebugType=None @versionArgs -o publish\win-${{ matrix.arch }}
+
+          $publishDir = "publish\win-${{ matrix.arch }}"
+          dotnet publish ROC.csproj `
+            -c Release `
+            -r win-${{ matrix.arch }} `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:PublishReadyToRun=false `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            @versionArgs `
+            -o $publishDir
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $files = @(Get-ChildItem "publish\win-${{ matrix.arch }}" -File -Recurse)
-          if ($files.Count -ne 1 -or $files[0].Name -ne 'ROC-V.exe') {
-            throw "Expected exactly one self-contained executable in the publish directory."
+
+          $exe = Get-Item (Join-Path $publishDir "ROC-V.exe") -ErrorAction Stop
+          if (-not $exe) {
+            throw "The portable executable was not published."
           }
+
+          # Companion files are deliberately copied because they are used by
+          # the application at runtime rather than embedded in every output.
+          foreach ($source in @(
+            "ROC-V.ico",
+            "UserGuide.html",
+            "README.md",
+            "USER_GUIDE.md",
+            "QUICK_START.md",
+            "LICENSE.txt",
+            "PORTABLE_DEPLOYMENT_GUIDE.md"
+          )) {
+            if (Test-Path $source) {
+              Copy-Item $source $publishDir -Force
+            }
+          }
+
+          foreach ($sourceDir in @("Resources", "Images")) {
+            if (Test-Path $sourceDir) {
+              Copy-Item $sourceDir (Join-Path $publishDir $sourceDir) -Recurse -Force
+            }
+          }
+          foreach ($runtimeDir in @("Data", "Images", "Resources")) {
+            New-Item -ItemType Directory -Path (Join-Path $publishDir $runtimeDir) -Force | Out-Null
+          }
+
           New-Item -ItemType Directory -Path artifacts -Force | Out-Null
-          Copy-Item $files[0].FullName "artifacts\ROC-V-win-${{ matrix.arch }}.exe"
+          $zipPath = "artifacts\ROC-V-windows-${{ matrix.arch }}.zip"
+          if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
+          Compress-Archive -Path (Join-Path $publishDir "*") -DestinationPath $zipPath
+
+          $zip = Get-Item $zipPath
+          if ($zip.Length -eq 0) {
+            throw "The portable zip artifact is empty."
+          }
 
       - name: Test single-file resources and SQLite
         if: matrix.arch == 'x64'
         shell: pwsh
         run: |
-          dotnet publish Tests\PortableSmokeTests.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=false -p:DebugType=None -o smoke-publish
+          dotnet publish Tests\PortableSmokeTests.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:PublishReadyToRun=false `
+            -p:EnableCompressionInSingleFile=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -o smoke-publish
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
           $smokeDir = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
           New-Item -ItemType Directory -Path $smokeDir | Out-Null
           Copy-Item smoke-publish\PortableSmokeTests.exe $smokeDir
           & (Join-Path $smokeDir 'PortableSmokeTests.exe')
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload portable zip
+        uses: actions/upload-artifact@v4
         with:
-          name: ROC-V-win-${{ matrix.arch }}
-          path: artifacts/ROC-V-win-${{ matrix.arch }}.exe
+          name: ROC-V-windows-${{ matrix.arch }}
+          path: artifacts/ROC-V-windows-${{ matrix.arch }}.zip
           if-no-files-found: error
 
   release:
@@ -66,11 +129,12 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: binaries
-          pattern: ROC-V-win-*
+          pattern: ROC-V-windows-*
           merge-multiple: true
 
       - name: Create release
@@ -79,7 +143,7 @@ jobs:
           RELEASE_TAG: ${{ github.ref_name }}
           REPOSITORY: ${{ github.repository }}
         run: >
-          gh release create "$RELEASE_TAG" binaries/*.exe
+          gh release create "$RELEASE_TAG" binaries/*.zip
           --repo "$REPOSITORY"
           --title "ROC-V $RELEASE_TAG"
           --generate-notes
