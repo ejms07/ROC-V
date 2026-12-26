@@ -1,11 +1,10 @@
-name: Release
+name: Build and release
 
 on:
   push:
-    tags: ['v*']
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   build:
@@ -23,45 +22,64 @@ jobs:
       - name: Publish
         shell: pwsh
         env:
-          RELEASE_TAG: ${{ github.ref_name }}
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          if ($env:RELEASE_TAG -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
-            throw "Release tag must be v followed by a semantic version."
+          $versionArgs = @()
+          if ($env:REF_TYPE -eq 'tag' -and $env:REF_NAME.StartsWith('v')) {
+            if ($env:REF_NAME -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
+              throw "Release tag must be v followed by a semantic version."
+            }
+            $version = $env:REF_NAME.Substring(1)
+            $versionArgs = @("-p:Version=$version", "-p:IncludeSourceRevisionInInformationalVersion=false")
           }
-          $version = $env:RELEASE_TAG -replace '^v', ''
-          dotnet publish ROC.csproj -c Release -r win-${{ matrix.arch }} --self-contained true -p:Version="$version" -p:IncludeSourceRevisionInInformationalVersion=false -p:PublishSingleFile=false -p:PublishReadyToRun=false -o publish\win-${{ matrix.arch }}
+          dotnet publish ROC.csproj -c Release -r win-${{ matrix.arch }} --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=false -p:DebugType=None @versionArgs -o publish\win-${{ matrix.arch }}
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $files = @(Get-ChildItem "publish\win-${{ matrix.arch }}" -File -Recurse)
+          if ($files.Count -ne 1 -or $files[0].Name -ne 'ROC-V.exe') {
+            throw "Expected exactly one self-contained executable in the publish directory."
+          }
+          New-Item -ItemType Directory -Path artifacts -Force | Out-Null
+          Copy-Item $files[0].FullName "artifacts\ROC-V-win-${{ matrix.arch }}.exe"
 
-      - name: Build installer
+      - name: Test single-file resources and SQLite
+        if: matrix.arch == 'x64'
         shell: pwsh
-        env:
-          RELEASE_TAG: ${{ github.ref_name }}
         run: |
-          choco install innosetup -y --no-progress
-          $version = $env:RELEASE_TAG -replace '^v', ''
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DArch=${{ matrix.arch }}" "/DAppVersion=$version" ROC-V.iss
-          if ($LASTEXITCODE -ne 0) { exit 1 }
+          dotnet publish Tests\PortableSmokeTests.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=false -p:DebugType=None -o smoke-publish
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $smokeDir = Join-Path $env:RUNNER_TEMP ([guid]::NewGuid().ToString())
+          New-Item -ItemType Directory -Path $smokeDir | Out-Null
+          Copy-Item smoke-publish\PortableSmokeTests.exe $smokeDir
+          & (Join-Path $smokeDir 'PortableSmokeTests.exe')
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - uses: actions/upload-artifact@v4
         with:
-          name: installer-${{ matrix.arch }}
-          path: installers/*.exe
+          name: ROC-V-win-${{ matrix.arch }}
+          path: artifacts/ROC-V-win-${{ matrix.arch }}.exe
+          if-no-files-found: error
 
   release:
+    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          path: installers
-          pattern: installer-*
+          path: binaries
+          pattern: ROC-V-win-*
           merge-multiple: true
 
       - name: Create release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+          REPOSITORY: ${{ github.repository }}
         run: >
-          gh release create "${{ github.ref_name }}" installers/*.exe
-          --repo "${{ github.repository }}"
-          --title "ROC-V ${{ github.ref_name }}"
+          gh release create "$RELEASE_TAG" binaries/*.exe
+          --repo "$REPOSITORY"
+          --title "ROC-V $RELEASE_TAG"
           --generate-notes

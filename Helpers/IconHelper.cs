@@ -39,6 +39,12 @@ namespace ROC.Helpers
                     return new Icon(iconPath);
                 }
 
+                using (Stream icon = typeof(IconHelper).Assembly.GetManifestResourceStream("ROC.Assets.ROC-V.ico"))
+                {
+                    if (icon != null)
+                        return new Icon(icon);
+                }
+
                 // Try relative to executable
                 string exePath = Path.GetDirectoryName(Application.ExecutablePath);
                 iconPath = Path.Combine(exePath, "ROC-V.ico");
@@ -123,12 +129,19 @@ namespace ROC.Helpers
                     }
                     else
                     {
-                        MessageBox.Show(
-                            "User Guide not found.\n\n" +
-                            "Expected location: " + userGuideHtml,
-                            "User Guide Not Found",
-                            MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
+                        using (Stream guide = typeof(IconHelper).Assembly.GetManifestResourceStream("ROC.Assets.UserGuide.html"))
+                        {
+                            if (guide == null)
+                                throw new FileNotFoundException("The bundled user guide was not found.");
+
+                            string directory = Path.Combine(
+                                Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ROC-V", "Help");
+                            Directory.CreateDirectory(directory);
+                            string bundledGuide = Path.Combine(directory, "UserGuide.html");
+                            using (var output = File.Create(bundledGuide))
+                                guide.CopyTo(output);
+                            Process.Start(new ProcessStartInfo { FileName = bundledGuide, UseShellExecute = true });
+                        }
                     }
                 }
             }

@@ -58,6 +58,15 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
   </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ROC-V.ico" LogicalName="ROC.Assets.ROC-V.ico" />
+    <EmbeddedResource Include="Resources\paypal-qr.png" LogicalName="ROC.Assets.paypal-qr.png" />
+    <EmbeddedResource Include="UserGuide.html" LogicalName="ROC.Assets.UserGuide.html" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(PublishSingleFile)' == 'true'">
+    <Content Update="ROC-V.ico;Resources\paypal-qr.png" CopyToPublishDirectory="Never" />
+    <None Update="README.md;USER_GUIDE.md;QUICK_START.md;LICENSE.txt;PORTABLE_DEPLOYMENT_GUIDE.md;UserGuide.html;Images\README.md" CopyToPublishDirectory="Never" />
+  </ItemGroup>
   <!-- Create folder structure on build -->
   <Target Name="CreateFolderStructure" AfterTargets="Build">
     <MakeDir Directories="$(OutputPath)Data" Condition="!Exists('$(OutputPath)Data')" />
