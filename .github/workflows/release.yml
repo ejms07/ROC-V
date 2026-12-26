@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -124,7 +124,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
+    if: github.event_name == 'push' && (github.ref_type == 'tag' && startsWith(github.ref_name, 'v') || github.ref_type == 'branch' && github.ref_name == 'master')
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -137,13 +137,44 @@ jobs:
           pattern: ROC-V-windows-*
           merge-multiple: true
 
-      - name: Create release
+      - name: Publish portable ZIP release assets
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.ref_name }}
           REPOSITORY: ${{ github.repository }}
-        run: >
-          gh release create "$RELEASE_TAG" binaries/*.zip
-          --repo "$REPOSITORY"
-          --title "ROC-V $RELEASE_TAG"
-          --generate-notes
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_REF_TYPE" == "branch" && "$GITHUB_REF_NAME" == "master" ]]; then
+            if gh release view portable-master --repo "$REPOSITORY" >/dev/null 2>&1; then
+              gh release edit portable-master \
+                --repo "$REPOSITORY" \
+                --title "ROC-V portable master builds" \
+                --prerelease \
+                --target master
+            else
+              gh release create portable-master binaries/*.zip \
+                --repo "$REPOSITORY" \
+                --title "ROC-V portable master builds" \
+                --notes "Portable ZIP builds from the latest master commit." \
+                --prerelease \
+                --target master
+            fi
+
+            gh release upload portable-master binaries/*.zip \
+              --repo "$REPOSITORY" \
+              --clobber
+            exit 0
+          fi
+
+          if gh release view "$RELEASE_TAG" --repo "$REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" binaries/*.zip \
+              --repo "$REPOSITORY" \
+              --clobber
+          else
+            gh release create "$RELEASE_TAG" binaries/*.zip \
+              --repo "$REPOSITORY" \
+              --title "ROC-V $RELEASE_TAG" \
+              --generate-notes
+          fi
