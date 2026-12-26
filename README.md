@@ -136,12 +136,24 @@ A comprehensive vehicle identification training application for military personn
 To check for updates, select **About** on the main menu, then **Check for updates**.
 The app compares its installed version with the latest published, non-prerelease
 GitHub release. If a newer release is available, you can open its release page
-and download the appropriate installer manually; no update is installed automatically.
+and download the appropriate executable manually; no update is installed automatically.
 An internet connection is required. Older installers built before release-tag
 versioning was added may report the version embedded when they were built rather
 than their installer version.
 Release tags must use `v` followed by a semantic version (for example `v2.1.0`);
-the release workflow embeds that version in the application and installer.
+the release workflow embeds that version in the application.
+
+Every push builds separate self-contained, single-file executables for Windows
+x64 and Windows ARM64. Download `ROC-V-win-x64` or `ROC-V-win-arm64` from the
+GitHub Actions run's artifacts, extract the `.exe`, and run it from a writable
+folder. Tagged `v*` pushes also publish both executables as release assets.
+Branch builds use the version in `ROC.csproj`; they are not new releases and
+the update checker only compares against published GitHub releases.
+No .NET installation is needed. The executable creates a `Data` folder alongside
+it for the database; preserve that folder when replacing the executable. Vehicle
+images remain separate user-provided files. The .NET runtime extracts bundled
+native dependencies to its per-user cache at startup, and the bundled help guide
+is written to `%LOCALAPPDATA%\ROC-V\Help` when opened.
 
 ---
 
@@ -153,7 +165,7 @@ the release workflow embeds that version in the application and installer.
 | **RAM** | 2 GB minimum, 4 GB recommended |
 | **Disk Space** | 500 MB (minimum), 2 GB (with images) |
 | **Display** | 1024×768 minimum, 1920×1080 recommended |
-| **.NET Runtime** | .NET 8 |
+| **.NET Runtime** | Included in the self-contained executable |
 | **Browser** | Windows default browser (for Help system) |
 
 ---
@@ -161,14 +173,14 @@ the release workflow embeds that version in the application and installer.
 ## 📦 Installation & Deployment
 
 ### Option 1: Local Installation
-1. Extract ROC-V files to desired folder (e.g., `C:\Program Files\ROC-V\`)
-2. Double-click `ROC-V.exe`
+1. Download the executable for your Windows architecture to a writable folder
+2. Double-click the downloaded executable
 3. Application automatically creates required folders
 4. Change default admin password
 
 ### Option 2: USB Deployment (Portable)
-1. Copy entire ROC folder to USB drive
-2. On any Windows computer, run `ROC-V.exe` from USB
+1. Copy the executable and any existing `Data` folder and vehicle images to the USB drive
+2. On a compatible Windows computer, run the executable from USB
 3. Application works exactly as if installed locally
 4. No installation or administrator privileges required
 

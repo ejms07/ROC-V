@@ -41,10 +41,13 @@ namespace ROC.Forms
                 }
                 else
                 {
-                    // If not found, show message
-                    lblInstructions.Text = "QR Code image not found.\n\n" +
-                        "Please scan this PayPal.me link:\n" +
-                        "https://www.paypal.com/paypalme/ejms07";
+                    using (Stream image = typeof(DonationForm).Assembly.GetManifestResourceStream("ROC.Assets.paypal-qr.png"))
+                    {
+                        if (image == null)
+                            throw new FileNotFoundException("The bundled QR code was not found.");
+                        using (Image original = Image.FromStream(image))
+                            picQRCode.Image = new Bitmap(original);
+                    }
                 }
             }
             catch (Exception ex)

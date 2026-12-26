@@ -3,7 +3,6 @@ using ROC.Models;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Reflection;
 
 namespace ROC.Data
 {
@@ -15,7 +14,7 @@ namespace ROC.Data
         public DatabaseManager()
         {
             // Use application directory for portable deployment
-            string appDirectory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
+            string appDirectory = AppContext.BaseDirectory;
             string dataDirectory = Path.Combine(appDirectory, "Data");
             
             if (!Directory.Exists(dataDirectory))
