@@ -172,23 +172,23 @@ jobs:
               gh release edit portable-master \
                 --repo "$REPOSITORY" \
                 --title "ROC-V portable master builds" \
-                --prerelease \
+                --latest \
+                --prerelease=false \
                 --target master
             else
               gh release create portable-master binaries/*.zip \
                 --repo "$REPOSITORY" \
                 --title "ROC-V portable master builds" \
                 --notes "Portable ZIP builds from the latest master commit." \
-                --prerelease \
+                --latest \
+                --prerelease=false \
                 --target master
             fi
 
             while IFS= read -r asset_name; do
-              if [[ "$asset_name" =~ ^ROC-V-(.+-)?windows-(x64|arm64)\.zip$ ]]; then
-                gh release delete-asset portable-master "$asset_name" \
-                  --repo "$REPOSITORY" \
-                  --yes
-              fi
+              gh release delete-asset portable-master "$asset_name" \
+                --repo "$REPOSITORY" \
+                --yes
             done < <(gh release view portable-master --repo "$REPOSITORY" --json assets --jq '.assets[].name')
 
             gh release upload portable-master binaries/*.zip \
