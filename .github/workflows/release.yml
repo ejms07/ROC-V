@@ -23,19 +23,39 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Resolve application version
+        id: version
+        shell: pwsh
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          [xml]$project = Get-Content -Raw ROC.csproj
+          $version = ($project.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ } | Select-Object -First 1).Trim()
+          if (-not $version) {
+            throw "Could not determine the application version from ROC.csproj."
+          }
+          if ($env:REF_TYPE -eq 'tag' -and $env:REF_NAME.StartsWith('v')) {
+            $version = $env:REF_NAME.Substring(1)
+          }
+          if ($version -notmatch '^[0-9A-Za-z][0-9A-Za-z.-]*$') {
+            throw "Invalid application version '$version'."
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+
       - name: Publish portable single-file application
         shell: pwsh
         env:
           REF_TYPE: ${{ github.ref_type }}
           REF_NAME: ${{ github.ref_name }}
+          APP_VERSION: ${{ steps.version.outputs.version }}
         run: |
           $versionArgs = @()
           if ($env:REF_TYPE -eq 'tag' -and $env:REF_NAME.StartsWith('v')) {
             if ($env:REF_NAME -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-((0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$') {
               throw "Release tag must be v followed by a semantic version."
             }
-            $version = $env:REF_NAME.Substring(1)
-            $versionArgs = @("-p:Version=$version", "-p:IncludeSourceRevisionInInformationalVersion=false")
+            $versionArgs = @("-p:Version=$env:APP_VERSION", "-p:IncludeSourceRevisionInInformationalVersion=false")
           }
 
           $publishDir = "publish\win-${{ matrix.arch }}"
@@ -84,7 +104,8 @@ jobs:
           }
 
           New-Item -ItemType Directory -Path artifacts -Force | Out-Null
-          $zipPath = "artifacts\ROC-V-windows-${{ matrix.arch }}.zip"
+          $zipName = "ROC-V-$env:APP_VERSION-windows-${{ matrix.arch }}.zip"
+          $zipPath = "artifacts\$zipName"
           if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
           Compress-Archive -Path (Join-Path $publishDir "*") -DestinationPath $zipPath
 
@@ -119,8 +140,8 @@ jobs:
       - name: Upload portable zip
         uses: actions/upload-artifact@v4
         with:
-          name: ROC-V-windows-${{ matrix.arch }}
-          path: artifacts/ROC-V-windows-${{ matrix.arch }}.zip
+          name: ROC-V-${{ steps.version.outputs.version }}-windows-${{ matrix.arch }}
+          path: artifacts/ROC-V-${{ steps.version.outputs.version }}-windows-${{ matrix.arch }}.zip
           if-no-files-found: error
 
   release:
@@ -134,7 +155,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: binaries
-          pattern: ROC-V-windows-*
+          pattern: ROC-V-*-windows-*
           merge-multiple: true
 
       - name: Publish portable ZIP release assets
@@ -161,6 +182,14 @@ jobs:
                 --prerelease \
                 --target master
             fi
+
+            while IFS= read -r asset_name; do
+              if [[ "$asset_name" =~ ^ROC-V-(.+-)?windows-(x64|arm64)\.zip$ ]]; then
+                gh release delete-asset portable-master "$asset_name" \
+                  --repo "$REPOSITORY" \
+                  --yes
+              fi
+            done < <(gh release view portable-master --repo "$REPOSITORY" --json assets --jq '.assets[].name')
 
             gh release upload portable-master binaries/*.zip \
               --repo "$REPOSITORY" \
