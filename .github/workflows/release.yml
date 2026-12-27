@@ -1,4 +1,4 @@
-name: Build portable Windows binaries
+name: Build ROC-V v2.1.0 portable Windows binaries
 
 on:
   push:
@@ -171,15 +171,15 @@ jobs:
             if gh release view portable-master --repo "$REPOSITORY" >/dev/null 2>&1; then
               gh release edit portable-master \
                 --repo "$REPOSITORY" \
-                --title "ROC-V portable master builds" \
+                --title "ROC-V v2.1.0" \
                 --latest \
                 --prerelease=false \
                 --target master
             else
               gh release create portable-master binaries/*.zip \
                 --repo "$REPOSITORY" \
-                --title "ROC-V portable master builds" \
-                --notes "Portable ZIP builds from the latest master commit." \
+                --title "ROC-V v2.1.0" \
+                --notes "Portable ZIP builds for ROC-V v2.1.0 from the latest master commit." \
                 --latest \
                 --prerelease=false \
                 --target master
