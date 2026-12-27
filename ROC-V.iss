@@ -2,7 +2,7 @@
   #define Arch "x64"
 #endif
 #ifndef AppVersion
-  #define AppVersion "2.0.0"
+  #define AppVersion "2.1.0"
 #endif
 #define AppName "ROC-V Trainer"
 #define Publisher "Ernesto J. Martinez-Santiago"

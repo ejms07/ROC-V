@@ -2,7 +2,7 @@
 # Builds self-contained, single-file executables for AMD64, ARM64, and x86
 
 param(
-    [string]$Version = "2.0",
+    [string]$Version = "2.1.0",
     [string]$OutputPath = "C:\ROC_NET8_Portable",
     [ValidateSet("All", "AMD64", "ARM64", "x86")]
     [string]$Platform = "All"
@@ -87,6 +87,7 @@ function Build-Platform {
         -p:PublishSingleFile=true `
         -p:PublishReadyToRun=true `
         -p:IncludeNativeLibrariesForSelfExtract=true `
+        -p:Version=$Version `
         -p:DebugType=None `
         -p:DebugSymbols=false `
         --output $outputFolder `

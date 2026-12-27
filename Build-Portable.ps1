@@ -3,7 +3,7 @@
 # Author: Ernesto J. Martinez-Santiago
 
 param(
-    [string]$Version = "2.0",
+    [string]$Version = "2.1.0",
     [string]$OutputPath = "C:\ROC_Portable"
 )
 
@@ -53,7 +53,7 @@ function Create-PortableFolder {
     $buildOutput = "bin\Release\$Platform\"
     
     # Build the project
-    $buildResult = msbuild ROC.csproj /p:Configuration=Release /p:Platform=$Platform /p:OutputPath=$buildOutput /v:minimal /nologo
+    $buildResult = msbuild ROC.csproj /p:Configuration=Release /p:Platform=$Platform /p:OutputPath=$buildOutput /p:Version=$Version /v:minimal /nologo
     
     if ($LASTEXITCODE -ne 0) {
         Write-Host "      Build FAILED!" -ForegroundColor Red

@@ -1,6 +1,6 @@
 # ROC-V Trainer - Recognition of Combatants - Vehicles
 
-A comprehensive vehicle identification training application for military personnel with separate Student and Admin sections. **Version 2.0 with SQLite database, portable deployment, and professional Help system.**
+A comprehensive vehicle identification training application for military personnel with separate Student and Admin sections. **ROC-V v2.1.0 includes SQLite database, portable deployment, and professional Help system.**
 
 ## 🎯 Quick Start
 
@@ -32,7 +32,7 @@ A comprehensive vehicle identification training application for military personn
 
 ## ✨ Features
 
-### Version 2.0 Highlights
+### Version 2.1.0 Highlights
 
 | Feature | Description |
 |---------|-------------|
@@ -597,7 +597,12 @@ See `LICENSE.txt` for full license text.
 
 ## 🚀 Version History
 
-### Version 2.0 (Current)
+### Version 2.1.0 (Current)
+- ✅ Updated application and installer version metadata
+- ✅ Updated portable and distribution build naming
+- ✅ Manual GitHub release update checking
+
+### Version 2.0
 - ✅ SQLite database (replaced text files)
 - ✅ Portable deployment architecture
 - ✅ Professional HTML help system
@@ -660,7 +665,7 @@ Planned features for future releases:
 
 ## 🎉 Conclusion
 
-ROC-V Trainer v2.0 provides a professional, portable, and feature-rich vehicle identification training system. Whether deployed locally, on USB, or on a network, the application delivers consistent, high-quality training with comprehensive student progress tracking.
+ROC-V Trainer v2.1.0 provides a professional, portable, and feature-rich vehicle identification training system. Whether deployed locally, on USB, or on a network, the application delivers consistent, high-quality training with comprehensive student progress tracking.
 
 For questions or support, refer to the built-in Help system (click Help button) or visit the GitHub repository.
 
@@ -668,7 +673,7 @@ For questions or support, refer to the built-in Help system (click Help button) 
 
 ---
 
-**ROC-V Trainer v2.0**
+**ROC-V Trainer v2.1.0**
 Copyright © 2025 Ernesto J. Martinez-Santiago
 Licensed under MIT License
 Built with .NET 8 | SQLite | Windows Forms

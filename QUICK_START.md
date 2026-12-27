@@ -276,5 +276,5 @@ Your ROC-V Trainer is fully portable and ready to use anywhere!
 
 ---
 
-**ROC-V Trainer - Version 2.0 Portable Edition**  
+**ROC-V Trainer - Version 2.1.0 Portable Edition**  
 **Recognition of Combatants - Vehicles Training System**

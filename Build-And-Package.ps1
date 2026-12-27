@@ -1,9 +1,9 @@
 # ROC-V Trainer - Build and Package Script
-# Version: 2.0
+# Version: 2.1.0
 # Author: Ernesto J. Martinez-Santiago
 
 param(
-    [string]$Version = "2.0",
+    [string]$Version = "2.1.0",
     [string]$OutputPath = "C:\ROC_Distribution",
     [ValidateSet("x64", "x86", "Both")]
     [string]$Platform = "x64"
@@ -40,7 +40,7 @@ function Build-And-Package {
     
     # Build
     $buildOutput = "bin\Release\$Arch\"
-    msbuild ROC.csproj /p:Configuration=Release /p:Platform=$Arch /p:OutputPath=$buildOutput /v:minimal
+    msbuild ROC.csproj /p:Configuration=Release /p:Platform=$Arch /p:OutputPath=$buildOutput /p:Version=$Version /v:minimal
     
     if ($LASTEXITCODE -ne 0) {
         Write-Host "      Build failed!" -ForegroundColor Red

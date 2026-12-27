@@ -8,7 +8,7 @@
     <ApplicationIcon>ROC-V.ico</ApplicationIcon>
     <AssemblyName>ROC-V</AssemblyName>
     <RootNamespace>ROC-V</RootNamespace>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <Authors>Ernesto J. Martinez-Santiago</Authors>
     <Company>Ernesto J. Martinez-Santiago</Company>
     <Product>ROC-V Trainer</Product>
